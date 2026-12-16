@@ -1,298 +1,711 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xervany Fernandez | MyPortfolio.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Base Variables */
+    :root {
+      --blue-top: #1d4ed8;
+      --blue-bottom: #2563eb;
+      --pink-light: #ffb7ce;
+      --pink-hot: #ff85ad;
+      --peach-gold: #ffe0a3;
+      --white: #ffffff;
+      --text-dark: #1e293b;
+    }
 
-    <title>My Personal Portfolio</title>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    <link rel="stylesheet" href="style.css">
+    html {
+      scroll-behavior: smooth;
+    }
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #1b45c2 0%, #2563eb 45%, #3b82f6 100%);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Navigation Menu */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(27, 69, 194, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 1.2rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: var(--pink-light);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-light);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 4rem 0 5rem 0;
+    }
+
+    .hero-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-circle-wrap {
+      flex: 0.8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .my-portfolio-circle {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #4f46e5, #1e1b4b);
+      border: 4px solid var(--pink-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow:
+        0 0 30px rgba(255, 183, 206, 0.6),
+        0 12px 28px rgba(15, 23, 42, 0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .my-portfolio-circle span {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.9rem;
+      line-height: 1.15;
+      letter-spacing: 1.5px;
+      color: var(--peach-gold);
+      text-shadow: 0 3px 0 #e05780;
+    }
+
+    .welcome-sub {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--peach-gold);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .title-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.25rem;
+    }
+
+    .bubble-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 6.5rem);
+      line-height: 0.95;
+      font-weight: 700;
+      color: #ffc2d4;
+      letter-spacing: 2px;
+      text-shadow:
+        0 4px 0 #ff85ad,
+        0 8px 0 #e05780,
+        0 15px 25px rgba(15, 23, 42, 0.35);
+    }
+
+    .script-tag {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--white);
+      margin-top: 0.5rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-name span {
+      color: var(--peach-gold);
+    }
+
+    .hero-role {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      color: var(--pink-light);
+      margin-bottom: 1rem;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: 0 auto 2rem auto;
+      font-size: 1.05rem;
+      color: #e0e7ff;
+    }
+
+    /* Decorative Floating Elements */
+    .decor {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .star-1 {
+      top: 18%;
+      left: 14%;
+      font-size: 3rem;
+      color: var(--peach-gold);
+      text-shadow: 0 4px 12px rgba(255, 224, 163, 0.6);
+    }
+
+    .star-2 {
+      bottom: 26%;
+      right: 15%;
+      font-size: 2.5rem;
+      color: var(--peach-gold);
+      animation-delay: 1.5s;
+    }
+
+    .cloud {
+      top: 10%;
+      right: 22%;
+      font-size: 3.5rem;
+      color: #ffd6e5;
+      opacity: 0.9;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Pastel Pink Divider Strip */
+    .pink-ribbon {
+      height: 24px;
+      background-color: var(--pink-light);
+      border-top: 3px solid #ffd6e5;
+      border-bottom: 3px solid #ff85ad;
+    }
+
+    /* Buttons */
+    .btn-pink {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffc2d4 0%, #ff85ad 100%);
+      color: #1e1b4b;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 5px 0 #d9467a, 0 10px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-pink:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #d9467a, 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid var(--pink-light);
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      padding: 0.75rem 1.75rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--pink-light);
+      color: #1e1b4b;
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      text-align: center;
+      font-size: 2.3rem;
+      color: #ffd6e5;
+      text-shadow: 0 3px 0 #1e3a8a;
+      margin-bottom: 2.2rem;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 194, 212, 0.45);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+    }
+
+    .glass-card p {
+      font-size: 1.1rem;
+      color: #f8fafc;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-dark);
+      border-radius: 20px;
+      border: 3px solid var(--pink-light);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 6px 0 #ff85ad, 0 12px 24px rgba(15, 23, 42, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .skill-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: #1d4ed8;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-card p {
+      font-size: 0.95rem;
+      color: #475569;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 24px;
+      border: 4px solid var(--pink-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .project-banner {
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 3px solid var(--pink-light);
+    }
+
+    .banner-1 { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%); }
+    .banner-2 { background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%); }
+    .banner-3 { background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%); }
+
+    .banner-inner {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .banner-inner h4 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: #0f172a;
+      margin-bottom: 0.2rem;
+    }
+
+    .banner-inner p {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 0.75rem;
+    }
+
+    .banner-badge {
+      display: inline-block;
+      background: #4f46e5;
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 6px;
+    }
+
+    .project-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-info h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: #1d4ed8;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+
+    .project-meta {
+      font-size: 0.88rem;
+      color: #334155;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-links {
+      margin-top: auto;
+      padding-top: 1rem;
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-small {
+      background: #2563eb;
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      padding: 0.5rem 1.15rem;
+      border-radius: 50px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-small:hover {
+      background: #1d4ed8;
+    }
+
+    /* Contact Links */
+    .contact-links {
+      margin-top: 1.75rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--pink-light);
+      color: #1e1b4b;
+      text-align: center;
+      padding: 1.5rem 0;
+      font-weight: 700;
+      border-top: 4px solid #ff85ad;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+        font-size: 0.8rem;
+      }
+
+      .hero-layout {
+        flex-direction: column;
+      }
+
+      .my-portfolio-circle {
+        width: 210px;
+        height: 210px;
+      }
+
+      .my-portfolio-circle span {
+        font-size: 1.55rem;
+      }
+
+      .star-1, .star-2, .cloud {
+        font-size: 2rem;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-    <!-- NAVIGATION -->
-    <header>
-        <nav class="navbar">
-
-            <h2 class="logo">MyPortfolio<span>.</span></h2>
-
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-
-        </nav>
-    </header>
-
-    <!-- HOME SECTION -->
-    <section id="home" class="home">
-
-        <div class="home-content">
-
-            <p class="greeting">
-                HELLO, WELCOME TO MY PORTFOLIO!
-            </p>
-
-            <h1>Hi, I'm <span>Xervany Fernandez</span></h1>
-
-            <h2>Aspiring Web Developer</h2>
-
-            <p>
-                I am a passionate student who enjoys learning
-                new technologies and creating creative,
-                attractive, and user-friendly websites.
-                Welcome to my personal portfolio!
-            </p>
-
-            <div class="home-buttons">
-
-                <a href="#projects" class="btn">
-                    Explore My Projects
-                </a>
-
-            </div>
-
-        </div>
-
-        <div class="home-image">
-            <div class="profile-circle">
-                <span>MY<br>PORTFOLIO</span>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="about section">
-
-        <h2 class="section-title">
-            About <span>Me</span>
-        </h2>
-
-        <div class="about-content">
-
-            <p>
-                I am a student who is interested in technology,
-                creativity, and web development. I enjoy learning
-                how websites are designed and developed.
-
-                I am currently improving my skills in HTML and CSS
-                to create responsive and attractive websites.
-
-                My goal is to become a skilled web developer
-                who can create useful and meaningful digital
-                experiences.
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="skills section">
-
-        <h2 class="section-title">
-            My <span>Skills</span>
-        </h2>
-
-        <div class="skills-container">
-
-            <div class="skill-card">
-                <h3>HTML5</h3>
-                <p>Creating the structure of web pages.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>CSS3</h3>
-                <p>Designing and styling attractive websites.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Flexbox</h3>
-                <p>Creating flexible and organized layouts.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>CSS Grid</h3>
-                <p>Building responsive grid layouts.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Responsive Design</h3>
-                <p>Making websites work on different devices.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Git & GitHub</h3>
-                <p>Managing and sharing website projects.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="projects section">
-
-        <h2 class="section-title">
-            My <span>Projects</span>
-        </h2>
-
-        <div class="projects-container">
-
-            <!-- PROJECT 1 -->
-            <div class="project-card">
-
-                <div class="project-preview preview-one">
-                    <div class="preview-window">
-                        <h2>WELCOME!</h2>
-                        <p>My First Website</p>
-                        <button>Learn More</button>
-                    </div>
-                </div>
-
-                <div class="project-info">
-
-                    <h3>Personal Introduction Website</h3>
-
-                    <p>
-                        A simple website that introduces myself,
-                        my background, and my interests.
-                    </p>
-
-                    <p><strong>Tools:</strong> HTML, CSS</p>
-
-                    <p>
-                        <strong>My Contribution:</strong>
-                        Created the page structure and designed
-                        the website layout.
-                    </p>
-
-                    <a href="#contact" class="project-link">
-                        View Details →
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- PROJECT 2 -->
-            <div class="project-card">
-
-                <div class="project-preview preview-two">
-                    <div class="preview-window">
-                        <h2>MY WEB DESIGN</h2>
-                        <p>Creative & Modern</p>
-                        <button>Explore</button>
-                    </div>
-                </div>
-
-                <div class="project-info">
-
-                    <h3>Creative Landing Page</h3>
-
-                    <p>
-                        A landing page exercise focused on colors,
-                        typography, spacing, and layout.
-                    </p>
-
-                    <p><strong>Tools:</strong> HTML, CSS, Flexbox</p>
-
-                    <p>
-                        <strong>My Contribution:</strong>
-                        Designed the page sections and arranged
-                        the content using Flexbox.
-                    </p>
-
-                    <a href="#contact" class="project-link">
-                        View Details →
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- PROJECT 3 -->
-            <div class="project-card">
-
-                <div class="project-preview preview-three">
-                    <div class="preview-window">
-                        <h2>MY PORTFOLIO</h2>
-                        <p>My Learning Journey</p>
-                        <button>Discover</button>
-                    </div>
-                </div>
-
-                <div class="project-info">
-
-                    <h3>Responsive Portfolio Website</h3>
-
-                    <p>
-                        A personal portfolio website showcasing
-                        my skills, activities, and projects.
-                    </p>
-
-                    <p><strong>Tools:</strong> HTML, CSS, Grid</p>
-
-                    <p>
-                        <strong>My Contribution:</strong>
-                        Developed the portfolio structure and
-                        responsive design.
-                    </p>
-
-                    <a href="#contact" class="project-link">
-                        View Details →
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="contact section">
-
-        <h2 class="section-title">
-            Contact <span>Me</span>
-        </h2>
-
-        <p>
-            Thank you for visiting my portfolio!
-            Feel free to connect with me.
+  <!-- Navigation Menu -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">XERVANY</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home / Hero Section -->
+  <section id="home" class="hero">
+    <span class="decor star-1" aria-hidden="true">✦</span>
+    <span class="decor star-2" aria-hidden="true">✦</span>
+    <span class="decor cloud" aria-hidden="true">☁</span>
+
+    <div class="container hero-layout">
+      <div class="hero-content">
+        <p class="welcome-sub">HELLO, WELCOME TO MY WEBSITE!</p>
+        <h2 class="hero-name">Hi, I'm <span>Xervany Fernandez</span></h2>
+        <p class="hero-role">Aspiring Web Developer</p>
+        <p class="intro">
+          I am a passionate student who enjoys learning web technologies and creating clean, responsive websites that showcase my skills and personal projects.
         </p>
+        <a href="#projects" class="btn-pink">Explore My Projects ➔</a>
+      </div>
 
-        <div class="contact-links">
+      <div class="hero-circle-wrap">
+        <div class="my-portfolio-circle">
+          <span>MY<br>PORTFOLIO</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <a href="xervanyfernandez962@gmail.com">
-                Email Me
-            </a>
+  <!-- Pastel Pink Divider Strip -->
+  <div class="pink-ribbon"></div>
 
-            <a href="https://www.facebook.com/share/1AD4ddbWfG/?mibextid=wwXIfr"
-               target="_blank"
-               rel="noopener noreferrer">
-                Facebook
-            </a>
+  <!-- About Me Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="glass-card about-card">
+        <h2 class="section-title">About Me</h2>
+        <p>
+          I am a student interested in technology, creativity, and web development. I enjoy exploring how websites are designed and developed. I am currently learning HTML and CSS to improve my skills in building responsive and attractive websites. My goal is to become a skilled web developer who can create useful and meaningful digital experiences.
+        </p>
+      </div>
+    </div>
+  </section>
 
+  <!-- My Skills Section -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title">My Skills</h2>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <h3>HTML5</h3>
+          <p>Creating the structure of web pages.</p>
         </div>
 
-    </section>
+        <div class="skill-card">
+          <h3>CSS3</h3>
+          <p>Designing and styling attractive websites.</p>
+        </div>
 
-    <!-- FOOTER -->
-    <footer>
+        <div class="skill-card">
+          <h3>Flexbox</h3>
+          <p>Creating flexible and organized layouts.</p>
+        </div>
 
-        <p>© 2026 Xervany Fernandez</p>
+        <div class="skill-card">
+          <h3>CSS Grid</h3>
+          <p>Building responsive grid layouts.</p>
+        </div>
 
-    </footer>
+        <div class="skill-card">
+          <h3>Responsive Design</h3>
+          <p>Making websites work on different devices.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Git &amp; GitHub</h3>
+          <p>Managing and sharing website projects.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">My Projects</h2>
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-banner banner-1">
+            <div class="banner-inner">
+              <h4>WELCOME!</h4>
+              <p>My First Website</p>
+              <span class="banner-badge">Learn More</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Personal Introduction Website</h3>
+            <p class="project-desc">
+              A simple website that introduces myself, my background, and my interests.
+            </p>
+            <p class="project-meta"><strong>Tools:</strong> HTML, CSS</p>
+            <p class="project-meta"><strong>My Contribution:</strong> Created the page structure and designed the website layout.</p>
+            <div class="project-links">
+              <a href="#" target="_blank" class="btn-small">View Details ➔</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-banner banner-2">
+            <div class="banner-inner">
+              <h4>MY WEB DESIGN</h4>
+              <p>Creative &amp; Modern</p>
+              <span class="banner-badge">Explore</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Creative Landing Page</h3>
+            <p class="project-desc">
+              A landing page exercise focused on colors, typography, spacing, and layout.
+            </p>
+            <p class="project-meta"><strong>Tools:</strong> HTML, CSS, Flexbox</p>
+            <p class="project-meta"><strong>My Contribution:</strong> Designed the page sections and arranged the content using Flexbox.</p>
+            <div class="project-links">
+              <a href="#" target="_blank" class="btn-small">View Details ➔</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="project-banner banner-3">
+            <div class="banner-inner">
+              <h4>MY PORTFOLIO</h4>
+              <p>My Learning Journey</p>
+              <span class="banner-badge">Discover</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Responsive Portfolio Website</h3>
+            <p class="project-desc">
+              A personal portfolio website showcasing my skills, activities, and projects.
+            </p>
+            <p class="project-meta"><strong>Tools:</strong> HTML, CSS, Grid</p>
+            <p class="project-meta"><strong>My Contribution:</strong> Developed the portfolio structure and responsive design.</p>
+            <div class="project-links">
+              <a href="#" target="_blank" class="btn-small">View Details ➔</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="glass-card contact-card">
+        <h2 class="section-title">Contact</h2>
+        <p>Feel free to reach out or connect with me through any of my links below!</p>
+        <div class="contact-links">
+          <a href="mailto:xervanyfernandeez@mail.com" class="btn-pink">Email Me</a>
+          <a href="https://www.facebook.com/profile.php?id=61578339587196" target="_blank" class="btn-outline">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Xervany Fernandez. All rights reserved.</p>
+    </div>
+  </footer>
 
 </body>
 </html>
